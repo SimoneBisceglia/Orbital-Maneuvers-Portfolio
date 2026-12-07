@@ -1,4 +1,4 @@
---- ADCS / GNC SIMULATOR INITIALIZATION ---
+--- ADCS HIGH-FIDELITY SIMULATOR INITIALIZATION ---
  
 ==============================================================
           MISSION KINEMATICS & GNC HIGH-FIDELITY SUMMARY
@@ -33,9 +33,9 @@ Pitch = 45.000 deg
 Yaw   = 20.000 deg
 Final q_BI = BODY w.r.t. ECI:
     0.7695
-    0.1292
+    0.0270
    -0.6125
-   -0.1263
+    0.1786
 
 Final BODY angular velocity w.r.t. ECI [rad/s]:
    1.0e-03 *
@@ -65,4 +65,3 @@ Gyroscope Bias [X,Y,Z]      : [0.0001, -0.0002, 0.00015] rad/s
 Reaction Wheels Max Torque  : 0.050 Nm (Cost: 50.0 W/Nm)
 Magnetorquers Max Dipole    : 15.0 Am^2 (Cost: 0.5 W/Am^2)
 Thrusters Force & Isp       : 1.0 N, 65.0 s
- 
