@@ -6,27 +6,37 @@ ADCS HIGH-FIDELITY SIMULATOR: ACTUATOR TRADE-OFF ANALYSIS
 --------------------------------------------------------------------------------
 
 1.1 Reaction Wheels (RW)
-The Reaction Wheel architecture provides the smoothest dynamic response among the three configurations and tracks the commanded trajectory throughout the entire simulation. Because the wheels operate with a wide torque margin over the maneuver demand, the spacecraft follows the quintic S-curve profile across all three axes, with the dominant positive angular rate occurring on the Pitch axis (which executes the largest Euler rotation) and a negative kinematic coupling excursion on the Yaw axis.
 
-Once the active slew concludes, the angular rates settle onto the steady-state orbital tracking profile without residual oscillations. The electrical power profile is confined to the active acceleration and deceleration phases of the maneuver, exhibiting a clean double-peak shape before dropping to near-zero maintenance levels during post-maneuver fine pointing. A minor steady-state pointing residual (~1.07 deg) remains at the end of the simulation, driven by uncompensated gyroscope thermal bias and sensor noise inside the proportional-derivative loop.
+The Reaction Wheel architecture provides the smoothest dynamic response among the three configurations and tracks the commanded trajectory throughout the entire simulation. Because the wheels operate with a wide torque margin over the maneuver demand, the spacecraft follows the quintic S-curve profile across all three axes, with the dominant positive angular rate occurring on the Pitch axis (which executes the largest Euler rotation), a proportional positive profile on the Roll axis, and a positive initial rate followed by a mild negative kinematic coupling dip on the Yaw axis.
+
+Once the active slew concludes, the angular rates settle onto the steady-state orbital tracking profile without residual oscillations. The electrical power profile is confined to the active acceleration and deceleration phases of the maneuver, exhibiting a clean double-peak shape (peaking at ~0.465 W during acceleration and ~0.390 W during braking) before dropping to near-zero maintenance levels during post-maneuver fine pointing. 
+A minor steady-state pointing residual (~0.63 deg) remains at the end of the simulation, matching the theoretical equilibrium driven by uncompensated gyroscope thermal bias and Star Tracker noise inside the proportional-derivative loop.
 
 Assessment: RW provides the optimal combination of slew agility, continuous torque modulation, fine-pointing accuracy, and minimal steady-state power consumption.
 
 
 1.2 Cold Gas Thrusters (THR)
-The Cold Gas Thruster architecture matches the slew agility of the Reaction Wheels, demonstrating that a thruster-based system has sufficient control authority to execute rapid rotational maneuvers. During the active slew window, the thrusters drive the spacecraft toward the target orientation through a sequence of discrete, stepped velocity plateaus on all three axes.
 
-However, the system is penalized by its discrete On/Off (Bang-Bang) actuation logic once the main slew is completed. In the post-maneuver settling phase, navigation sensor noise and uncompensated gyroscope bias trigger the controller across the switching deadband. This interaction traps the spacecraft, especially along the Roll axis, into persistent high-frequency limit-cycling bursts (continuous chattering from t = 135 s to 256 s, followed by recurring bursts up to t ~ 485 s). As a result, the thrusters continue to fire for several hundred seconds after the maneuver has ended, wasting propellant without improving pointing accuracy, while the deadband itself leaves a static pointing offset (~7.23 deg).
+The Cold Gas Thruster architecture matches the slew agility of the Reaction Wheels, demonstrating that a thruster-based system has sufficient control authority to execute rapid rotational maneuvers. 
+During the active slew window, the thrusters drive the spacecraft toward the target orientation through a sequence of discrete, stepped velocity plateaus on all three axes.
 
-Assessment: THR offers high slew authority for rapid or coarse maneuvers, but exhibits poor fine-pointing settling and high steady-state propellant consumption unless paired with a pulse modulator (e.g., PWPF) or an estimator for gyro-bias rejection.
+However, the system is penalized by its discrete On/Off (Bang-Bang) actuation logic once the main slew is completed. After an initial post-slew coasting interval inside the switching deadband (t ~ 102 s to 216 s), the combination of navigation sensor noise, uncompensated gyroscope bias, and slow orbital drift repeatedly pushes the controller across the deadband threshold. 
+This interaction triggers recurring high-frequency limit-cycling bursts across Roll and Pitch between t ~ 216 s and t ~ 468 s (including brief simultaneous two-axis firings around t ~ 278-280 s). As a result, the thrusters continue to fire intermittently for several hundred seconds after the maneuver has ended, wasting propellant before settling inside the deadband with a static pointing offset (~4.37 deg).
+
+Assessment: THR offers high slew authority for rapid or coarse maneuvers, but exhibits poor fine-pointing settling and unnecessary steady-state propellant consumption unless paired with a pulse modulator (e.g., PWPF) or an estimator for gyro-bias rejection.
 
 
 1.3 Magnetorquers (MTQ)
+
 The Magnetorquer architecture fails to track the time-constrained three-axis slew due to two combined physical limitations:
+
 1) Insufficient Torque Authority (Primary Cause): At the simulated LEO altitude, the interaction between the maximum hardware magnetic dipole and the local geomagnetic field generates a peak torque about 8x lower than the nominal single-axis Pitch torque required by the 120-s slew profile.
+
 2) Instantaneous Underactuation and Cross-Coupling (Secondary Cause): Because magnetic torque is governed by the cross product between the coil dipole and the local geomagnetic field vector (tau = m x B), no control torque can be generated parallel to the magnetic field line, and hardware saturation distorts the direction of the applied torque vector.
 
-As a result, the Pitch axis, which demands the highest control effort, suffers from severe phase lag, while cross-product coupling drives large uncommanded negative velocity excursions on both the Yaw and Roll axes. The overall attitude evolution diverges from the reference trajectory, failing to acquire the target attitude within the maneuver window and remaining far off-target (~33 deg error) by the end of the simulation. Attempting to compensate for the growing attitude error, all three magnetic coils hit hardware saturation upon maneuver initiation and remain clipped at their maximum power ceiling for over half of the simulation before decaying into an offset equilibrium.
+As a result, the Pitch axis, which demands the highest control effort, suffers from severe attenuation and phase lag, while cross-product coupling drives large uncommanded angular rate excursions on both the Yaw (plunging to -6.0e-3 rad/s) and Roll axes. 
+The overall attitude evolution diverges from the reference trajectory, failing to acquire the target attitude within the maneuver window and remaining far off-target (~34.3 deg error) by the end of the simulation. 
+Attempting to compensate for the growing attitude error, all three magnetic coils hit hardware saturation upon maneuver initiation and remain clipped at their 22.5 W power ceiling from t ~ 27 s to 272 s, followed by a high-power plateau near 18-20.5 W up to t ~ 332 s—before decaying into an offset equilibrium.
 
 Assessment: MTQs are unsuitable for agile, time-constrained slews, operating in deep saturation without achieving the target orientation.
 
@@ -38,28 +48,28 @@ Assessment: MTQs are unsuitable for agile, time-constrained slews, operating in 
 
 Quaternion Component     Initial (0 s)   Target (600 s)   RW (600 s)        THR (600 s)       MTQ (600 s)
 --------------------------------------------------------------------------------------------------------------
-q1 (qw, scalar)           0.7071          0.7695           0.7743 (+0.0048)  0.7664 (-0.0032)  0.6232 (-0.1464)
-q2 (qx, Roll)             0.0000          0.1292           0.1230 (-0.0062)  0.0714 (-0.0578)  0.0956 (-0.0336)
-q3 (qy, Pitch)           -0.7071         -0.6125          -0.6076 (+0.0050) -0.6293 (-0.0168) -0.6909 (-0.0784)
-q4 (qz, Yaw)              0.0000         -0.1263          -0.1273 (-0.0010) -0.1076 (+0.0187) -0.3538 (-0.2275)
+q1 (qw, scalar)           0.7071          0.7695           0.7728 (+0.0033)  0.7890 (+0.0195)  0.6542 (-0.1153)
+q2 (qx, Roll)             0.0000          0.0270           0.0264 (-0.0006)  0.0283 (+0.0013)  0.0607 (+0.0337)
+q3 (qy, Pitch)           -0.7071         -0.6125          -0.6093 (+0.0032) -0.5828 (+0.0297) -0.7518 (-0.1392)
+q4 (qz, Yaw)              0.0000          0.1786           0.1757 (-0.0030)  0.1925 (+0.0138) -0.0562 (-0.2349)
 --------------------------------------------------------------------------------------------------------------
-Max Component Error       --              0.0000           0.0062 (on q2)    0.0578 (on q2)    0.2275 (on q4)
-Equiv. Angular Error      --              0.00 deg         1.07 deg          7.23 deg          32.61 deg (~33 deg)
+Max Component Error       --              0.0000           0.0033 (on q1)    0.0297 (on q3)    0.2349 (on q4)
+Equiv. Angular Error      --              0.00 deg         0.63 deg          4.37 deg          34.31 deg (~34 deg)
 
 
 2.2 Angular Velocity Profile by Axis and Simulation Time
 
 Rate Metric / Axis              Reaction Wheels (RW)             Cold Gas Thrusters (THR)          Magnetorquers (MTQ)
 ----------------------------------------------------------------------------------------------------------------------------------
-Absolute Peak Positive Rate     +12.3e-3 rad/s (Pitch, t ~ 73s)  +11.1e-3 rad/s (Pitch, t ~ 55-90s) +3.6e-3 rad/s (Roll, t ~ 75s)
-Absolute Peak Negative Rate     -6.45e-3 rad/s (Yaw, t ~ 97s)    -4.95e-3 rad/s (Yaw, t ~ 68-130s)  -7.3e-3 rad/s (Yaw, t ~ 145s)
-Roll Axis Rate (wx, Body X)     Peak +5.7e-3 (t~67s), dip -1.55e-3 Stepped +4.55e-3 (t~55-85s);     Peak +3.6e-3 (t~75s), deep dip
-                                (t~130s); settles ~0 (t > 220s)  chattering bursts (t = 135-485s)  -5.35e-3 (t~224s), +2.35e-3 (381s)
-Pitch Axis Rate (wy, Body Y)    Peak +12.3e-3 (t~73s), dip -2.1e-3 Stepped +11.1e-3 (t~55-90s);     Delayed peak +1.85e-3 (t~145s);
-                                (t~140s); settles -1.2e-3 (>220s) bursts at t~150s, 230s; settles  reverses to -3.05e-3 (t~340s)
-Yaw Axis Rate (wz, Body Z)      Peak +1.15e-3 (t~40s), smooth dip Stepped plateau at -4.95e-3       Deep negative excursion to -7.3e-3
-                                to -6.45e-3 (t~97s); settles ~0  (t~68-130s); flat ~0 (t > 135s)   (t~145s), late peak +3.5e-3 (336s)
-Steady-State Tracking (600 s)   Smooth orbital rate lock         Intermittent Roll steps           Offset drift (wy ~ -1.4e-3 rad/s)
+Absolute Peak Positive Rate     +12.7e-3 rad/s (Pitch, t ~ 75s)  +11.4e-3 rad/s (Pitch, t ~ 54-89s) +4.35e-3 rad/s (Roll, t ~ 89s)
+Absolute Peak Negative Rate     -1.85e-3 rad/s (Pitch, t ~ 140s) -3.80e-3 rad/s (Pitch, t ~ 345s)  -6.00e-3 rad/s (Yaw, t ~ 119s)
+Roll Axis Rate (wx, Body X)     Peak +6.7e-3 (t~67s), dip -0.45  Stepped +7.1e-3 (t~45-74s);       Peak +4.35e-3 (t~89s), deep dip
+                                e-3 (t~140s); settles -0.15e-3   bursts (-3.0e-3, t = 216-468s)    -4.2e-3 (t~234s), +1.25e-3 (340s)
+Pitch Axis Rate (wy, Body Y)    Peak +12.7e-3 (t~75s), dip -1.85 Stepped +11.4e-3 (t~54-89s);      Delayed peak +1.1e-3 (t~119s);
+                                e-3 (t~140s); settles -1.17e-3   bursts (263-293s, -3.8e-3 @345s)  reverses to -1.5e-3 (t~275-338s)
+Yaw Axis Rate (wz, Body Z)      Peak +3.55e-3 (t~56s), smooth    Spike +6.0e-3 / plateau +5.15e-3  Deep negative excursion to -6.0e-3
+                                dip -0.80e-3 (105s); set. +0.42  (40-61s); flat, step +0.95 (400s) (t~119s), late peak +4.05e-3 (275s)
+Steady-State Tracking (600 s)   Smooth orbital rate lock         Static deadband coast (t > 468s)  Offset drift (wy ~ -0.85e-3 rad/s)
 
 
 2.3 Torque Authority, Resource Consumption, and Operational Trade-Offs
@@ -71,11 +81,11 @@ Parameter                       Reaction Wheels (RW)             Cold Gas Thrust
 Max Actuator Torque (per Axis)  0.050 Nm                         0.500 Nm (1.0 N x 0.5 m arm)      ~6.0e-4 Nm (at 15 Am^2, ~40 uT)
 Torque Margin vs. Pitch Demand  ~10x Margin (Well-sized)         ~100x Margin (High authority)     ~8x Deficit (Undersized)
 Control Modulation              Continuous torque                Discrete On/Off (+/-0.005 Nm db)  Cross-product magnetic dipole
-Peak Resource Consumption       P_max ~ 0.425 W (at t ~ 108 s)   m_dot = 3.14e-3 kg/s (2-axis)     P_max = 22.5 W (3-axis saturation)
-Secondary / Intermediate Cost   1st peak ~ 0.395 W (at t ~ 38 s) m_dot = 1.57e-3 kg/s (1-axis)     Notches to 15.0 W (2-axis sat.)
-Saturation / Active Window      Active during slew (10-200 s)    Continuous 135-256s; bursts <485s Deep saturation (t = 23 to 378 s)
-Steady-State Cost (t > 500 s)   < 0.01 W                         Isolated firing pulses (t ~ 575s) 0.5 - 1.5 W
-Post-Maneuver Behavior          Asymptotic settling              Persistent chattering / offset    Delayed / unreached target
+Peak Resource Consumption       P_max ~ 0.465 W (at t ~ 39 s)    m_dot = 3.14e-3 kg/s (2-axis)     P_max = 22.5 W (3-axis saturation)
+Secondary / Intermediate Cost   2nd peak ~ 0.390 W (at t ~ 105s) m_dot = 1.57e-3 kg/s (1-axis)     Notches 15.0 W; plateau 18-20.5 W
+Saturation / Active Window      Active during slew (10-200 s)    Slew pulses; bursts 216-468 s     Full sat. 27-272 s; high to 332 s
+Steady-State Cost (t > 500 s)   < 0.01 W                         0 kg/s (settled after t ~ 468 s)  0.5 - 1.5 W
+Post-Maneuver Behavior          Asymptotic settling              Recurring bursts / static offset  Delayed / unreached target
 Main Physical Limitation        Internal momentum accumulation   Chattering & propellant waste     Low torque density & m x B geometry
 Suitability for Agile Slew      Optimal (Baseline Choice)        Moderate (Coarse / High-Impulse)  Unsuitable
 
@@ -86,6 +96,6 @@ Based on the simulation results, the actuator trade-off validates the standard s
 
 3.1 Reaction Wheels (RW) represent the optimal baseline for agile, three-axis precision slew maneuvers, providing continuous torque modulation and smooth fine-pointing performance. However, because they operate as internal momentum-exchange devices, secular environmental disturbances (such as aerodynamic drag and solar radiation pressure) lead to progressive angular momentum accumulation over multi-orbit missions. Consequently, RWs must be paired with external-torque actuators—typically Magnetorquers in LEO or Thrusters in higher orbits for periodic momentum unloading (desaturation).
 
-3.2 Cold Gas Thrusters (THR) deliver high instantaneous control authority, making them well-suited for rapid reorientation, orbital maneuvers, or safe-mode recovery. However, when driven by a discrete Bang-Bang control law in the presence of navigation sensor noise and uncompensated gyroscope bias, they are prone to persistent limit cycling during the fine-pointing phase. This leads to degraded steady-state accuracy and ongoing propellant depletion, requiring pulse-modulation schemes (e.g., PWPF) or state estimation for efficient operation.
+3.2 Cold Gas Thrusters (THR) deliver high instantaneous control authority, making them well-suited for rapid reorientation, orbital maneuvers, or safe-mode recovery. However, when driven by a discrete Bang-Bang control law in the presence of navigation sensor noise and uncompensated gyroscope bias, they are prone to recurring limit cycling during the fine-pointing phase. This leads to degraded steady-state accuracy and ongoing propellant depletion, requiring pulse-modulation schemes (e.g., PWPF) or state estimation for efficient operation.
 
 3.3 Magnetorquers (MTQ) are unsuitable for fast, time-constrained three-axis slews due to their inherently low torque authority and instantaneous magnetic underactuation (tau = m x B), which prevents torque generation parallel to the local geomagnetic field. While orbital motion rotates the geomagnetic field vector to restore three-axis controllability over multi-orbit timescales, MTQs are best utilized for low-bandwidth applications such as post-deployment B-dot detumbling and propellant-free Reaction Wheel desaturation.
