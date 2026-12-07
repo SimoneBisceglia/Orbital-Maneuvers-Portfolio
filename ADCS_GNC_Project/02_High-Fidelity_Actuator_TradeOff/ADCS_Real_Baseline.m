@@ -2,7 +2,7 @@
 % ADCS / GNC SIMULATION: HIGH-FIDELITY SETUP (REAL ACTUATORS & ENVIRONMENT)
 %
 % Quaternion convention:
-%   q_BI = attitude quaternion representing BODY w.r.t. ECI
+%   q_BI = attitude quaternion representing BODY w.r.t. ECI (q_LI * q_BL)
 %   q_BL = attitude quaternion representing BODY w.r.t. LVLH
 %   q_LI = attitude quaternion representing LVLH w.r.t. ECI
 %
@@ -59,8 +59,8 @@ q_Body_LVLH_init = q_Body_LVLH_init / norm(q_Body_LVLH_init);
 q_LVLH_ECI_init = [sqrt(2)/2; 0; -sqrt(2)/2; 0];
 q_LVLH_ECI_init = q_LVLH_ECI_init / norm(q_LVLH_ECI_init);
 
-% 4.4 Initial absolute BODY w.r.t. ECI quaternion q_BI_init (q_BL * q_LI)
-q_init = quatmultiply(q_Body_LVLH_init.', q_LVLH_ECI_init.').';
+% 4.4 Initial absolute BODY w.r.t. ECI quaternion q_BI_init (q_LI_init * q_BL_init)
+q_init = quatmultiply(q_LVLH_ECI_init.', q_Body_LVLH_init.').';
 q_init = q_init / norm(q_init);
 
 % 4.5 Initial relative angular velocity (BODY w.r.t. LVLH) [rad/s]
@@ -107,12 +107,12 @@ theta_orb_final = -omega_orb_mag * T_sim;
 q_orb_rot_final = [cos(theta_orb_final/2); 0; sin(theta_orb_final/2); 0];
 q_orb_rot_final = q_orb_rot_final / norm(q_orb_rot_final);
 
-% 6.3 Final LVLH w.r.t. ECI quaternion q_LI_final
-q_LI_final = quatmultiply(q_orb_rot_final.', q_LVLH_ECI_init.').';
+% 6.3 Final LVLH w.r.t. ECI quaternion q_LI_final (q_LI_init * q_orb_rot_final)
+q_LI_final = quatmultiply(q_LVLH_ECI_init.', q_orb_rot_final.').';
 q_LI_final = q_LI_final / norm(q_LI_final);
 
-% 6.4 Final expected absolute BODY w.r.t. ECI quaternion q_BI_final (q_BL_final * q_LI_final)
-q_final_expected = quatmultiply(q_Body_LVLH_final.', q_LI_final.').';
+% 6.4 Final expected absolute BODY w.r.t. ECI quaternion q_BI_final (q_LI_final * q_BL_final)
+q_final_expected = quatmultiply(q_LI_final.', q_Body_LVLH_final.').';
 q_final_expected = q_final_expected / norm(q_final_expected);
 
 % 6.5 Final relative angular velocity (BODY w.r.t. LVLH) [rad/s]
