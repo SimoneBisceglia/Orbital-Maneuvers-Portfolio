@@ -11,9 +11,9 @@ function torque_dist = environment_model(q_BI, t, omega_orb_mag, q_LVLH_ECI_init
     theta_orb = -omega_orb_mag * t;
     q_orb_rot = [cos(theta_orb/2); 0; sin(theta_orb/2); 0];
     
-    % Hamilton product: q_LI_curr = q_orb_rot * q_LVLH_ECI_init
-    qw1 = q_orb_rot(1); qx1 = q_orb_rot(2); qy1 = q_orb_rot(3); qz1 = q_orb_rot(4);
-    qw2 = q_LVLH_ECI_init(1); qx2 = q_LVLH_ECI_init(2); qy2 = q_LVLH_ECI_init(3); qz2 = q_LVLH_ECI_init(4);
+    % Hamilton product: q_LI_curr = q_LVLH_ECI_init * q_orb_rot
+    qw1 = q_LVLH_ECI_init(1); qx1 = q_LVLH_ECI_init(2); qy1 = q_LVLH_ECI_init(3); qz1 = q_LVLH_ECI_init(4);
+    qw2 = q_orb_rot(1); qx2 = q_orb_rot(2); qy2 = q_orb_rot(3); qz2 = q_orb_rot(4);
     q_LI_curr = [ ...
         qw1*qw2 - qx1*qx2 - qy1*qy2 - qz1*qz2;
         qw1*qx2 + qx1*qw2 + qy1*qz2 - qz1*qy2;
@@ -21,11 +21,11 @@ function torque_dist = environment_model(q_BI, t, omega_orb_mag, q_LVLH_ECI_init
         qw1*qz2 + qx1*qy2 - qy1*qx2 + qz1*qw2 ];
     q_LI_curr = q_LI_curr / norm(q_LI_curr);
         
-    % 2. Calculate BODY w.r.t. LVLH quaternion: q_BL = q_BI * q_LI_curr^(-1)
+    % 2. Calculate BODY w.r.t. LVLH quaternion: q_BL = q_LI_curr^(-1) * q_BI
     q_LI_conj = [q_LI_curr(1); -q_LI_curr(2); -q_LI_curr(3); -q_LI_curr(4)];
     
-    qw1 = q_BI(1); qx1 = q_BI(2); qy1 = q_BI(3); qz1 = q_BI(4);
-    qw2 = q_LI_conj(1); qx2 = q_LI_conj(2); qy2 = q_LI_conj(3); qz2 = q_LI_conj(4);
+    qw1 = q_LI_conj(1); qx1 = q_LI_conj(2); qy1 = q_LI_conj(3); qz1 = q_LI_conj(4);
+    qw2 = q_BI(1); qx2 = q_BI(2); qy2 = q_BI(3); qz2 = q_BI(4);
     q_BL = [ ...
         qw1*qw2 - qx1*qx2 - qy1*qy2 - qz1*qz2;
         qw1*qx2 + qx1*qw2 + qy1*qz2 - qz1*qy2;
