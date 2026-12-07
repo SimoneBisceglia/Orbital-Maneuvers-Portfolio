@@ -49,15 +49,14 @@ disp('--------------------------------------------------------------');
 fprintf('MAXIMUM ABSOLUTE ERROR (Residual)  = %8.4e\n', max(abs(delta_q)));
 fprintf('TRUE ANGULAR ERROR (Physical)      = %8.4e deg\n', angular_error_deg);
 disp('==============================================================');
-
 ==============================================================
       FINAL QUATERNION COMPARISON: SIMULATED vs TARGET
 ==============================================================
-Component q1 | Target:   0.7695 | Simulated:   0.7717 | Error:   0.0021
-Component q2 | Target:   0.1292 | Simulated:   0.1223 | Error:  -0.0070
-Component q3 | Target:  -0.6125 | Simulated:  -0.6116 | Error:   0.0009
-Component q4 | Target:  -0.1263 | Simulated:  -0.1247 | Error:   0.0016
+Component q1 | Target:   0.7695 | Simulated:   0.7695 | Error:   0.0000
+Component q2 | Target:   0.0270 | Simulated:   0.0270 | Error:  -0.0000
+Component q3 | Target:  -0.6125 | Simulated:  -0.6125 | Error:   0.0000
+Component q4 | Target:   0.1786 | Simulated:   0.1786 | Error:  -0.0000
 --------------------------------------------------------------
-MAXIMUM ABSOLUTE ERROR (Residual)  = 6.9616e-03
-TRUE ANGULAR ERROR (Physical)      = 8.6023e-01 deg
+MAXIMUM ABSOLUTE ERROR (Residual)  = 7.3562e-06
+TRUE ANGULAR ERROR (Physical)      = 1.0366e-03 deg
 ==============================================================
