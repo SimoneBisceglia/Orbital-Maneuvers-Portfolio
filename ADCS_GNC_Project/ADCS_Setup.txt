@@ -64,4 +64,4 @@ Gyroscope Bias [X,Y,Z]      : [0.0001, -0.0002, 0.00015] rad/s
 [7] ACTUATOR CAPABILITIES (TRADE-OFF SETUP)
 Reaction Wheels Max Torque  : 0.050 Nm (Cost: 50.0 W/Nm)
 Magnetorquers Max Dipole    : 15.0 Am^2 (Cost: 0.5 W/Am^2)
-Thrusters Force & Isp       : 1.0 N, 65.0 s
+Thrusters Force & Isp       : 1.0 N, 65.0 s 
