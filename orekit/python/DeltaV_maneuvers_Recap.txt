@@ -1,0 +1,172 @@
+In-plane maneuvers:
+
+ A) HOHMANN TRANSFER (ANALYTICAL)
+========================================================
+  1. CIRCULAR ORBITS PARAMETERS
+========================================================
+LEO Altitude:   300.00 km | Radius:  6678.14 km | Velocity: 7.7258 km/s
+GEO Altitude: 35786.00 km | Radius: 42164.14 km | Velocity: 3.0747 km/s
+========================================================
+  2. HOHMANN TRANSFER RESULTS (LEO -> GEO)
+========================================================
+Perigee Velocity (Tx): 10.1515 km/s
+Apogee Velocity (Tx):  1.6078 km/s
+Time of Flight (TOF):  5.28 hours
+========================================================
+  3. TOTAL DELTA-V BUDGET
+========================================================
+Delta V 1 (Perigee Burn):    2.4257 km/s
+Delta V 2 (Circularization): 1.4668 km/s
+TOTAL DELTA V:               3.8926 km/s
+========================================================
+
+ B) BI-ELLIPTIC TRANSFER  (ANALYTICAL)
+========================================================
+  1. ORBITS PARAMETERS
+========================================================
+LEO Radius (r1):      6678.14 km | Velocity: 7.7258 km/s
+Target Radius (r2):   42164.14 km | Velocity: 3.0747 km/s
+Remote Radius (r_b):  267125.48 km
+Radius Ratio (r2/r1): 6.31
+Note: Since r2/r1 < 11.94, the Bi-Elliptic transfer is ALWAYS less efficient than Hohmann.
+========================================================
+  2. BI-ELLIPTIC TRANSFER RESULTS
+========================================================
+Time of Flight Ellipse 1: 2.92 days
+Time of Flight Ellipse 2: 3.50 days
+Total Time of Flight:     6.42 days
+========================================================
+  3. TOTAL DELTA-V BUDGET
+========================================================
+Delta V 1 (LEO Departure):     3.0660 km/s
+Delta V 2 (Remote Apogee r_b): 0.3680 km/s
+Delta V 3 (Braking at r2):     0.9663 km/s
+TOTAL DELTA V (Bi-Elliptic):   4.4004 km/s
+Reference Hohmann Delta V:     3.8926 km/s (Diff: +0.5079 km/s)
+========================================================
+
+
+Out-of-plane maneuvers:
+
+  A) SINGLE-IMPULSE PLANE CHANGE (ANALYTICAL)
+========================================================
+Spatial plane change angle (Theta): 48.422 deg
+Maneuver node on Orbit 1 (u1):      6.638 deg
+Maneuver node on Orbit 2 (u2):      5.133 deg
+Propulsive Delta-V cost:            6.1511 km/s
+Burn VNB components [V, N]:         [-2.5226, +5.6101] km/s
+========================================================
+  OREKIT 3D VERIFICATION
+========================================================
+Semi-major axis:                    7087.14 km
+Node intersection gap at t=0:       1.16e-10 m
+Vectorial Delta-V (|v2 - v1|):      6.1511 km/s
+========================================================
+
+
+  B) RESTRICTED 3-IMPULSE STRATEGY
+========================================================
+Optimal Apogee Radius (Rb): 16165.17 km
+Total Delta V:              5.8671 km/s
+  - Burn 1 (V, N):          [+1.3436, +0.0000] km/s
+  - Burn 2 (V, N):          [-1.3041, -2.9002] km/s
+  - Burn 3 (V, N):          [-1.3436, +0.0000] km/s
+========================================================
+  J2 TARGETING FOR GMAT
+========================================================
+Total Time of Flight:       0.1457 days
+Compensated target RAAN:    175.1551 deg
+========================================================
+  OREKIT 3D POST-MANEUVER VERIFICATION
+========================================================
+Final SMA:  7087.137 km  (Target: 7087.137 km)
+Final ECC:  0.000000      (Target: 0.000000)
+Final INC:  98.2000 deg (Target: 98.2000 deg)
+Final RAAN: 175.0120 deg (Target: 175.0120 deg)
+========================================================
+
+
+  C) GENERAL 3-IMPULSE STRATEGY (OPTIMIZED)
+========================================================
+Optimal Apogee Radius (Rb): 12648.02 km
+Alpha 1 (Perigee):          4.8492 deg
+Alpha 2 (Apogee):           38.7241 deg
+Total Delta V:              5.5531 km/s
+  - Burn 1 (V, N):          [+0.9607, +0.7177] km/s  (|dV1| = 1.1992 km/s)
+  - Burn 2 (V, N):          [-1.0459, -2.9762] km/s  (|dV2| = 3.1546 km/s)
+  - Burn 3 (V, N):          [-1.0179, +0.6340] km/s  (|dV3| = 1.1992 km/s)
+========================================================
+  OREKIT 3D POST-MANEUVER VERIFICATION
+========================================================
+Final SMA:  7087.137 km  (Target: 7087.137 km)
+Final ECC:  0.000000      (Target: 0.000000)
+Final INC:  98.2000 deg (Target: 98.2000 deg)
+Final RAAN: 175.0120 deg (Target: 175.0120 deg)
+========================================================
+
+
+LEO-To-GEO transfer:
+========================================================
+  DELTA-V BUDGET PER STRATEGY (LEO -> GEO)
+========================================================
+Strategy 1 (3-Impulse):           5.983 km/s
+Strategy 2 (Full Perigee):        8.064 km/s
+Strategy 3 (Full Apogee):         4.499 km/s
+Strategy 4 (Optimal Split):       4.461 km/s
+--------------------------------------------------------
+  STRATEGY 4 OPTIMAL CONFIGURATION:
+  -> Fraction at Perigee (s):     6.64 %
+  -> Fraction at Apogee (1-s):    93.36 %
+--------------------------------------------------------
+  STRATEGY 4 SAVINGS COMPARISON:
+  vs Strategy 1: -1.521 km/s (-25.4%)
+  vs Strategy 2: -3.603 km/s (-44.7%)
+  vs Strategy 3: -0.038 km/s (-0.8%)
+========================================================
+
+Propagating LEO 600 km orbit for 30 days with full perturbations...
+
+================================================================================
+  MISSION ANALYSIS: LEO 600 km (i = 42 deg) AFTER 30 DAYS
+  Force Model: 10x10 Gravity, Atmospheric Drag, SRP, Luni-Solar Third Body
+--------------------------------------------------------------------------------
+  ELEMENTS DEFINITION & LEO REGIME PERTURBATION BREAKDOWN:
+  * Osculating Elements : Instantaneous state (Secular + Long-Period + Short-Period)
+  * Mean Elements       : 1-Orbit average (Secular + Long-Period; Short-Period removed)
+  * Secular Effects     : Atmospheric Drag on SMA (a); J2 precession on RAAN & AOP
+  * Long-Period Effects : J3, SRP & Third-Body on ECC (e) and INC (i) [weak in LEO]
+  * Short-Period Effects: J2 & 10x10 gravity harmonics on a, e, i, RAAN, omega (1-orbit)
+================================================================================
+1. SEMI-MAJOR AXIS (a)
+   Initial (Osculating / Mean): 6978.000 km  /  6973.930 km
+   Final   (Osculating / Mean): 6976.569 km  /  6972.437 km
+   Osculating Delta (Total):      -1431.32 m (-1.431324 km)
+     |- Mean Delta (Secular):     -1492.38 m (-1.492376 km) [True atmospheric drag decay]
+     |- Short-Period Osc.:          +61.05 m (+0.061052 km) [J2 / harmonics 1-orbit oscillation]
+--------------------------------------------------------------------------------
+2. ECCENTRICITY (e)
+   Initial (Osculating / Mean): 0.000000  /  0.000997
+   Final   (Osculating / Mean): 0.002318  /  0.001676
+   Osculating Delta (Total):    +0.002318
+     |- Mean Delta (Sec + LP):  +0.000680 [Weak long-period J3 / SRP / Third-Body]
+     |- Short-Period Osc.:      +0.001638 [J2 1-orbit oscillation]
+--------------------------------------------------------------------------------
+3. INCLINATION (i)
+   Initial (Osculating / Mean): 42.00000 deg  /  41.97977 deg
+   Final   (Osculating / Mean): 41.95774 deg  /  41.93858 deg
+   Osculating Delta (Total):    -0.04226 deg
+     |- Mean Delta (Sec + LP):  -0.04119 deg [Weak long-period Third-Body / SRP]
+     |- Short-Period Osc.:      -0.00107 deg [J2 1-orbit oscillation]
+--------------------------------------------------------------------------------
+4. RAAN (Ω)
+   Initial:                     0.000 deg
+   Final (Modulo 360):          196.778 deg
+   Cumulative Secular Delta:    -163.222 deg (-5.441 deg/day) [J2 nodal regression]
+--------------------------------------------------------------------------------
+5. ARGUMENT OF PERIGEE (ω)
+   Initial:                     0.000 deg
+   Final (Modulo 360):          42.523 deg
+   Note: Geometrically ill-defined at t=0 because orbit is near-circular (e = 1e-7).
+================================================================================
+
+
