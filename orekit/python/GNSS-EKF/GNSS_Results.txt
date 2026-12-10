@@ -1,0 +1,29 @@
+==========================================================================================
+NUMERICAL VERIFICATION: Explanation of data and errors in the first 3 steps
+==========================================================================================
+
+--- [Flight time: 0.0 seconds] ---
+  [Position X]    Truth:   7071058.86 m | GNSS (SPP):   7071063.83 m | EKF:   7071063.93 m
+    -> Calculated error | SPP (Measurement - Truth):   +4.97 m | EKF (Estimate - Truth):   +5.07 m
+  [Velocity Vx]   Truth:       0.0000 m/s | GNSS (SPP):       0.1523 m/s | EKF:       0.1533 m/s
+    -> Calculated error | SPP (Measurement - Truth): +0.1523 m/s | EKF (Estimate - Truth): +0.1533 m/s
+
+--- [Flight time: 10.0 seconds] ---
+  [Position X]    Truth:   7070659.73 m | GNSS (SPP):   7070675.53 m | EKF:   7070670.82 m
+    -> Calculated error | SPP (Measurement - Truth):  +15.79 m | EKF (Estimate - Truth):  +11.08 m
+  [Velocity Vx]   Truth:     -79.8250 m/s | GNSS (SPP):     -79.7707 m/s | EKF:     -79.7211 m/s
+    -> Calculated error | SPP (Measurement - Truth): +0.0543 m/s | EKF (Estimate - Truth): +0.1038 m/s
+
+--- [Flight time: 20.0 seconds] ---
+  [Position X]    Truth:   7069462.39 m | GNSS (SPP):   7069464.81 m | EKF:   7069470.51 m
+    -> Calculated error | SPP (Measurement - Truth):   +2.42 m | EKF (Estimate - Truth):   +8.12 m
+  [Velocity Vx]   Truth:    -159.6408 m/s | GNSS (SPP):    -159.6970 m/s | EKF:    -159.6009 m/s
+    -> Calculated error | SPP (Measurement - Truth): -0.0562 m/s | EKF (Estimate - Truth): +0.0399 m/s
+==========================================================================================
+
+
+===== NAVIGATION PERFORMANCE =====
+GNSS Position RMSE : 16.937 m
+EKF  Position RMSE : 6.442 m
+GNSS Velocity RMSE : 0.1724 m/s
+EKF  Velocity RMSE : 0.0686 m/s
