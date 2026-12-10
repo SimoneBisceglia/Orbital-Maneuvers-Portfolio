@@ -5,7 +5,7 @@ NUMERICAL VERIFICATION: Explanation of data and errors in the first 3 steps
 --- [Flight time: 0.0 seconds] ---
   [Position X]    Truth:   7071058.86 m | GNSS (SPP):   7071063.83 m | EKF:   7071063.93 m
     -> Calculated error | SPP (Measurement - Truth):   +4.97 m | EKF (Estimate - Truth):   +5.07 m
-  [Velocity Vx]   Truth:       0.0000 m/s | GNSS (SPP):       0.1523 m/s | EKF:       0.1533 m/s
+  [Velocity Vx]   Truth:       0.0000 m/s | GNSS (SPP):       0.1523 m/s | EKF:       0.1533 m/s 
     -> Calculated error | SPP (Measurement - Truth): +0.1523 m/s | EKF (Estimate - Truth): +0.1533 m/s
 
 --- [Flight time: 10.0 seconds] ---
