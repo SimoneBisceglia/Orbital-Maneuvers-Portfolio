@@ -126,4 +126,4 @@ omega_ref = [ ...
     cos(roll_curr)*d_dec + sin(roll_curr)*cos(dec_curr)*d_ra;
    -sin(roll_curr)*d_dec + cos(roll_curr)*cos(dec_curr)*d_ra ];
 
-end
+end 
