@@ -1,0 +1,40 @@
+========================================================================================================
+  ORBITAL PROPAGATION SUMMARY (30 DAYS - OREKIT NUMERICAL PROPAGATOR, 10x10 GRAVITY + PERTURBATIONS)
+========================================================================================================
+
+DECOMPOSITION CONVENTION:
+  Osculating Delta (Total) = Mean Delta (Secular + Long-Period) + Short-Period Oscillation
+  * Osculating Elements : Instantaneous propagated state (Secular + Long-Period + Short-Period)
+  * Mean Elements       : 1-Orbit average (Secular + Long-Period; Short-Period J2/harmonics removed)
+
+--------------------------------------------------------------------------------------------------------
+1. SEMI-MAJOR AXIS (a) & ECCENTRICITY (e)
+--------------------------------------------------------------------------------------------------------
+Regime (30d)       | dA Osc (Total) | dA Mean (Sec+LP) | dA Short-Per | dE Osc     | dE Mean    | dE Short-Per
+-------------------+----------------+------------------+--------------+------------+------------+-------------
+LEO 600 km (42°)   |    -1431.3 m   |      -1492.4 m   |     +61.1 m  |  +0.002318 |  +0.000680 |  +0.001638
+LEO SSO 800 (98.6°)|    -3800.0 m   |       -170.6 m   |   -3629.4 m  |  +0.000062 |  +0.000526 |  -0.000464
+MEO 29600 (56°)    |    -2049.9 m   |         -1.0 m   |   -2048.9 m  |  +0.000009 |  +0.000053 |  -0.000044
+GEO 42164 (0.01°)  |    -3192.3 m   |      -2733.6 m   |    -458.6 m  |  -0.000031 |  +0.000053 |  -0.000084
+HEO Molniya (63.4°)|    +128.45 km  |       -4.91 km   |   +133.36 km |  +0.000804 |  -0.000531 |  +0.001335
+
+--------------------------------------------------------------------------------------------------------
+2. INCLINATION (i), RAAN (Omega) & ARGUMENT OF PERIGEE (omega)
+--------------------------------------------------------------------------------------------------------
+Regime (30d)       | dI Osc     | dI Mean    | dI Short-Per | dRAAN (30d / rate)      | dAOP (30d)
+-------------------+------------+------------+--------------+-------------------------+---------------------
+LEO 600 km (42°)   |  -0.0423°  |  -0.0412°  |   -0.0011°   | -163.22° (-5.441°/day)  | N/A (e = 1e-7)
+LEO SSO 800 (98.6°)|  +0.0806°  |  +0.0765°  |   +0.0042°   |  +29.58° (+0.988°/day)  | -205.70° (retrograde)
+MEO 29600 (56°)    |  +0.0124°  |  +0.0141°  |   -0.0017°   |   -0.83° (-0.028°/day)  | N/A (e = 1e-4)
+GEO 42164 (0.01°)  |  +0.0589°  |  +0.0569°  |   +0.0019°   | Sensitive (i -> 0)      | Sensitive (e -> 0)
+HEO Molniya (63.4°)|  +0.0188°  |  +0.0083°  |   +0.0105°   |   -4.59° (-0.153°/day)  | +0.06° (frozen ~270°)
+
+--------------------------------------------------------------------------------------------------------
+3. DOMINANT PERTURBATIONS BY REGIME
+--------------------------------------------------------------------------------------------------------
+* LEO 600 km  : Secular = Drag (a), J2 (RAAN) | Long-Period = J3/SRP/3rd-Body (weak) | Short-Period = J2
+* LEO SSO 800 : Secular = Mild Drag (a), J2 SSO (RAAN, AOP) | Long-Period = J3/SRP | Short-Period = J2
+* MEO Galileo : Secular = Slow J2+3rd-Body (RAAN), No Drag | Long-Period = 3rd-Body & SRP (e, i) | SP = J2/3rd-Body
+* GEO         : Quasi-Secular/LP = J22 E-W (a), Luni-Solar N-S (i), SRP (e) | No Drag | SP = Diurnal (~24h)
+* HEO Molniya : Secular = J2 (RAAN), Perigee Drag (a), Frozen AOP | LP = 3rd-Body (e, i), 2:1 Res. (a) | SP = J2
+========================================================================================================
