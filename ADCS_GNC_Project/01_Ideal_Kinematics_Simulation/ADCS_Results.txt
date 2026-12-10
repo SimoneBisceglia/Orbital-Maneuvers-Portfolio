@@ -58,5 +58,5 @@ Component q3 | Target:  -0.6125 | Simulated:  -0.6125 | Error:   0.0000
 Component q4 | Target:   0.1786 | Simulated:   0.1786 | Error:  -0.0000
 --------------------------------------------------------------
 MAXIMUM ABSOLUTE ERROR (Residual)  = 7.3562e-06
-TRUE ANGULAR ERROR (Physical)      = 1.0366e-03 deg
+TRUE ANGULAR ERROR (Physical)      = 1.0366e-03 deg 
 ==============================================================
