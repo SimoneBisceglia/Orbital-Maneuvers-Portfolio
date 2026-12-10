@@ -8,7 +8,7 @@
 %
 % Angular velocity convention:
 %   omega = angular velocity of BODY w.r.t. ECI,
-%           expressed in BODY coordinates [rad/s]
+%           expressed in BODY coordinates [rad/s] 
 % =========================================================================
 clc;
 clear;
