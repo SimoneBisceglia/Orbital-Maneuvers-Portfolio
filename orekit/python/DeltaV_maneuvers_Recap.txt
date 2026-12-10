@@ -1,5 +1,5 @@
 In-plane maneuvers:
-
+ 
  A) HOHMANN TRANSFER (ANALYTICAL)
 ========================================================
   1. CIRCULAR ORBITS PARAMETERS
